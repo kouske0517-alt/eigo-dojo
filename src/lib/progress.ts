@@ -1,6 +1,7 @@
 export interface Settings {
   rate: number; // 音声速度 0.6 / 0.8 / 1.0
   geminiKey: string;
+  geminiModel?: string;
 }
 
 export interface Profile {
