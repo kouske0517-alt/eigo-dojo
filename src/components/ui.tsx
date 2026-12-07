@@ -24,7 +24,7 @@ export function SpeakButton({ text, label = '▶ 聞く', rate, className = 'btn
       setBusy(true); onPlay?.();
       await speak(text, rate ?? profile.settings.rate);
       setBusy(false);
-    }}>{busy ? '🔊 再生中…' : label}</button>
+    }}>{busy ? <><span className="eq" aria-hidden="true"><i /><i /><i /></span>再生中</> : label}</button>
   );
 }
 

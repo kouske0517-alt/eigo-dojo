@@ -31,7 +31,7 @@ export default function Writing({ embedded = false }: { embedded?: boolean }) {
     <div className={'screen' + (embedded ? ' noTab' : '')}>
       {!embedded && <TopBar title="AI添削" back="#/learn" />}
       <div className="row">
-        {([['essay', '✍️ 英作文'], ['para', '🔁 言い換え'], ['chat', '💬 英会話']] as [Tab, string][]).map(([t, l]) => (
+        {([['essay', '英作文'], ['para', '言い換え'], ['chat', '英会話']] as [Tab, string][]).map(([t, l]) => (
           <button key={t} className={'btn sm grow' + (tab === t ? ' on' : '')} onClick={() => setTab(t)}>{l}</button>
         ))}
       </div>
@@ -146,7 +146,7 @@ function Chat() {
       <div className="row"><span className="pill">{theme}</span><span className="spacer" /><button className="btn sm" onClick={() => setTheme(null)}>テーマを変える</button></div>
       <div className="list">
         {shown.map((m, i) => (
-          <div key={i} className="card" style={{ padding: 12, alignSelf: m.role === 'user' ? 'flex-end' : 'flex-start', maxWidth: '88%', background: m.role === 'user' ? 'var(--blue-soft)' : '#fff' }}>
+          <div key={i} className="card" style={{ padding: 12, alignSelf: m.role === 'user' ? 'flex-end' : 'flex-start', maxWidth: '88%', background: m.role === 'user' ? 'var(--sky-soft)' : '#fff' }}>
             {m.text.split('\n').filter(Boolean).map((l, j) => <p key={j} className={l.startsWith('💡') ? 'small' : ''}>{l}</p>)}
             {m.role === 'model' && <SpeakButton text={m.text.split('\n').filter((l) => !l.startsWith('💡')).join(' ')} label="▶" className="btn sm" />}
           </div>
@@ -158,7 +158,7 @@ function Chat() {
       <div className="card">
         <textarea style={{ minHeight: 70 }} value={input} placeholder="英語で返事をしてみよう" onChange={(e) => setInput(e.target.value)} />
         <div className="grid2">
-          {hasSTT ? <button className="btn" onClick={async () => { try { setInput(await listenOnce().promise); } catch (e) { setErr((e as Error).message); } }}>🎤 声で入力</button> : <span />}
+          {hasSTT ? <button className="btn" onClick={async () => { try { setInput(await listenOnce().promise); } catch (e) { setErr((e as Error).message); } }}>声で入力</button> : <span />}
           <button className="btn primary" disabled={busy || !input.trim()} onClick={() => { const t = input.trim(); setInput(''); log({ mode: 'writing', total: 1, correct: 1 }); send(hist, t); }}>送信</button>
         </div>
         <PrivacyNote />

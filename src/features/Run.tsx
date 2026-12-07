@@ -8,6 +8,7 @@ import Vocab from './Vocab';
 import Phrases from './Phrases';
 import Listening from './Listening';
 import { modeScreens } from './modeScreens';
+import { Mascot } from '../components/Mascot';
 
 const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
@@ -48,11 +49,12 @@ export default function Run() {
     const total = Math.round(run.elapsed.reduce((s, x) => s + x, 0) / 60);
     return (
       <div className="screen noTab">
-        <div className="card center">
-          <h1>🎉 今日のメニュー完了！</h1>
-          <p style={{ fontSize: 20 }}>{run.course === 5 ? '5分だけ' : run.course + '分コース'}・実際 {total}分</p>
-          <p className="sub">ボーナス +100 XP。毎日の回転数が力になります。</p>
-          <p className="sub small">「ゼロの日を作らない」。明日は5分だけでもOK。</p>
+        <div className="card hero center" style={{ paddingTop: 24 }}>
+          <Mascot mood="cheer" size={150} className="pop" />
+          <h1>今日のメニュー完了！</h1>
+          <p style={{ fontSize: 18, fontWeight: 700 }}>{run.course === 5 ? '5分だけ' : run.course + '分コース'}・実際 {total}分</p>
+          <span className="chip-stat sun">+100 XP ボーナス</span>
+          <p className="sub">毎日の回転数が力になります。明日は5分だけでもOK。</p>
         </div>
         <button className="btn primary big block" onClick={() => go('#/')}>ホームへ</button>
       </div>
@@ -65,14 +67,14 @@ export default function Run() {
 
   return (
     <>
-      <div className="timer" style={{ padding: '8px 16px 0' }}>
+      <div className="timer">
         <div className="row">
-          <button className="btn sm ghost" onClick={() => { saveRun(run); go('#/'); }} aria-label="中断">✕</button>
-          <b className="grow">{run.idx + 1}/{menu.length} {block.label}</b>
-          <b style={{ color: over ? 'var(--green)' : undefined }}>{over ? '⏰ 時間です' : fmt(limit - el)}</b>
+          <button className="btn sm" style={{ width: 42, padding: 0 }} onClick={() => { saveRun(run); go('#/'); }} aria-label="中断してホームへ">✕</button>
+          <div className="grow"><div className="sub small" style={{ fontWeight: 700 }}>ブロック {run.idx + 1} / {menu.length}</div><b>{block.label}</b></div>
+          <span className="clock" style={{ color: over ? '#138265' : undefined }}>{over ? '時間です' : fmt(limit - el)}</span>
         </div>
-        <div className="bar"><i style={{ width: `${Math.min(100, (el / limit) * 100)}%`, background: over ? 'var(--green)' : undefined }} /></div>
-        {over && <button className="btn green block" onClick={nextBlock}>{run.idx + 1 < menu.length ? `次へ：${menu[run.idx + 1].label} →` : '完了する'}</button>}
+        <div className="bar"><i style={{ width: `${Math.min(100, (el / limit) * 100)}%`, background: over ? 'var(--mint)' : undefined }} /></div>
+        {over && <button className="btn green block" onClick={nextBlock}>{run.idx + 1 < menu.length ? `次へ：${menu[run.idx + 1].label}` : 'メニューを完了する'}</button>}
       </div>
       <ModeView key={run.idx} mode={block.mode} />
       {!over && (

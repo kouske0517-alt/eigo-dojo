@@ -57,7 +57,7 @@ export default function Settings() {
       </div>
       <div className="card">
         <h3>この端末の対応状況</h3>
-        <p className="small">読み上げ：{hasTTS ? '✅' : '❌'}　音声認識：{hasSTT ? '✅' : '❌（Chrome 推奨）'}　録音：{hasRecorder ? '✅' : '❌'}</p>
+        <p className="small">読み上げ：{hasTTS ? '使える' : '使えない'}　音声認識：{hasSTT ? '使える' : '使えない（Chrome 推奨）'}　録音：{hasRecorder ? '使える' : '使えない'}</p>
       </div>
       <p className="sub small center">英語道場 v0.1 — 教材はすべてオリジナルです。</p>
     </div>

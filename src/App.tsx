@@ -11,12 +11,13 @@ import Listening from './features/Listening';
 import Placement from './features/Placement';
 import Run from './features/Run';
 import { modeScreens } from './features/modeScreens';
+import { IcHome, IcLearn, IcStats, IcGear } from './components/Icons';
 
 const TABS = [
-  { path: '/', icon: '🏠', label: 'ホーム' },
-  { path: '/learn', icon: '📚', label: '学ぶ' },
-  { path: '/stats', icon: '📈', label: '記録' },
-  { path: '/settings', icon: '⚙️', label: '設定' },
+  { path: '/', icon: <IcHome />, label: 'ホーム' },
+  { path: '/learn', icon: <IcLearn />, label: '学ぶ' },
+  { path: '/stats', icon: <IcStats />, label: '記録' },
+  { path: '/settings', icon: <IcGear />, label: '設定' },
 ];
 
 export default function App() {
@@ -49,7 +50,7 @@ export default function App() {
         <div className="tabbar"><nav>
           {TABS.map((t) => (
             <a key={t.path} href={'#' + t.path} className={activeTab === t.path ? 'active' : ''} onClick={(e) => { e.preventDefault(); go('#' + t.path); }}>
-              <span>{t.icon}</span>{t.label}
+              {t.icon}{t.label}
             </a>
           ))}
         </nav></div>

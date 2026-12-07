@@ -41,25 +41,25 @@ export default function Stats() {
       </div>
 
       <div className="card">
-        <h3>📅 この7日間の学習時間（分）</h3>
+        <h3>この7日間の学習時間（分）</h3>
         <BarChart data={days.map((d) => ({ label: `${md(d.date)}${WD[new Date(d.date + 'T00:00').getDay()]}`, value: d.minutes }))} />
-        <p className="sub small">{days.filter((d) => d.minutes > 0).length === 7 ? '🔥 7日連続！ゼロの日がありません' : '5分だけでも、ゼロの日を作らないのがコツです'}</p>
+        <p className="sub small">{days.filter((d) => d.minutes > 0).length === 7 ? '7日連続！ゼロの日がありません' : '5分だけでも、ゼロの日を作らないのがコツです'}</p>
       </div>
 
       <div className="card">
-        <h3>📈 週ごとの成長</h3>
+        <h3>週ごとの成長</h3>
         <p className="small">学習時間（分）</p>
         <BarChart data={weeks.map((w) => ({ label: md(w.week) + '〜', value: w.minutes }))} />
         <p className="small">その週に「OK」以上だった単語の数</p>
-        <BarChart data={weeks.map((w) => ({ label: md(w.week) + '〜', value: w.words }))} color="var(--green)" />
+        <BarChart data={weeks.map((w) => ({ label: md(w.week) + '〜', value: w.words }))} color="var(--mint)" />
         <p className="small">定型文の正答率</p>
         <LineChart data={weeks.map((w) => ({ label: md(w.week) + '〜', value: w.phraseRate }))} />
         <p className="small">シャドーイング・発話の一致率</p>
-        <LineChart data={weeks.map((w) => ({ label: md(w.week) + '〜', value: w.matchRate }))} color="var(--red)" />
+        <LineChart data={weeks.map((w) => ({ label: md(w.week) + '〜', value: w.matchRate }))} color="var(--coral)" />
       </div>
 
       <div className="card">
-        <h3>📝 今週の振り返り（{md(review.start)}〜）</h3>
+        <h3>今週の振り返り（{md(review.start)}〜）</h3>
         <p>{review.days}日・{review.minutes}分 学習しました。</p>
         <h3>今週覚えた表現 トップ10</h3>
         {review.expressions.length === 0 ? <p className="sub small">まだありません。今週も1つずつ増やしましょう。</p> : (
@@ -90,14 +90,14 @@ export default function Stats() {
       </div>
 
       <div className="card">
-        <h3>🥋 段位と称号</h3>
+        <h3>段位と称号</h3>
         <div className="row"><span className="belt" style={{ background: rank.color }} /><b>{rank.name}</b><span className="spacer" /><span className="sub small">Lv.{levelOf(profile.xp)}・{profile.xp} XP</span></div>
         <div className="chips">
           {RANKS.map((r) => <span key={r.name} className={'pill ' + (profile.xp >= r.xp ? '' : 'gray')} title={`${r.xp} XP`}>{r.name}</span>)}
         </div>
         <p className="small">称号（最長 {profile.bestStreak}日連続）</p>
         <div className="chips">
-          {TITLES.map((t) => <span key={t.name} className={'pill ' + (titles.includes(t.name) ? 'green' : 'gray')}>{titles.includes(t.name) ? '🏅' : '🔒'} {t.name}（{t.streak}日）</span>)}
+          {TITLES.map((t) => <span key={t.name} className={'pill ' + (titles.includes(t.name) ? 'green' : 'gray')}>{titles.includes(t.name) ? '' : ''} {t.name}（{t.streak}日）</span>)}
         </div>
       </div>
     </div>

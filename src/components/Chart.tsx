@@ -1,8 +1,9 @@
 /** 依存なしの小さなSVGグラフ（棒・折れ線） */
-export function BarChart({ data, unit = '', color = 'var(--red)', height = 120 }:
+export function BarChart({ data, unit = '', color = 'var(--coral)', height = 120 }:
   { data: { label: string; value: number | null }[]; unit?: string; color?: string; height?: number }) {
   const max = Math.max(1, ...data.map((d) => d.value ?? 0));
   const w = 100 / data.length;
+  if (data.every((d) => !d.value)) return <div className="empty">まだ記録がありません。学習するとここに棒グラフが伸びていきます。</div>;
   return (
     <svg viewBox={`0 0 100 ${height / 3 + 10}`} width="100%" role="img" aria-label="グラフ" style={{ overflow: 'visible' }}>
       {data.map((d, i) => {
@@ -20,9 +21,10 @@ export function BarChart({ data, unit = '', color = 'var(--red)', height = 120 }
   );
 }
 
-export function LineChart({ data, unit = '%', color = 'var(--blue)', max = 100 }:
+export function LineChart({ data, unit = '%', color = 'var(--ink)', max = 100 }:
   { data: { label: string; value: number | null }[]; unit?: string; color?: string; max?: number }) {
   const H = 34, w = 100 / data.length;
+  if (data.every((d) => d.value == null)) return <div className="empty">まだ記録がありません。</div>;
   const pts = data.map((d, i) => (d.value == null ? null : { x: i * w + w / 2, y: H - (d.value / max) * (H - 6), v: d.value }));
   const path = pts.filter(Boolean).map((p, i) => `${i ? 'L' : 'M'}${p!.x},${p!.y}`).join(' ');
   return (

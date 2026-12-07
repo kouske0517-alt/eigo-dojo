@@ -10,7 +10,7 @@ export const geminiAvailable = (key: string) => !!key.trim() && lsGet('geminiQuo
 export const markQuotaUsed = () => lsSet('geminiQuotaDate', dateKey());
 
 export function PrivacyNote() {
-  return <p className="notice small">⚠ 名前・会社名・住所・電話番号などの個人情報は入れないでください。添削のため外部サービスに送信されます（Gemini 無料枠では入力内容がサービス改善に使われる場合があります）。</p>;
+  return <p className="notice small">名前・会社名・住所・電話番号などの個人情報は入れないでください。添削のため外部サービスに送信されます（Gemini 無料枠では入力内容がサービス改善に使われる場合があります）。</p>;
 }
 
 /** 英作文の添削。Gemini キーがあればレベル2、なければ（または上限なら）LanguageTool。 */
@@ -58,18 +58,18 @@ export function Corrector({ initial = '', hint = '', placeholder = '英語で書
     <div className="card">
       <textarea value={text} placeholder={placeholder} onChange={(e) => setText(e.target.value)} autoCapitalize="sentences" spellCheck={false} />
       <button className="btn primary block" disabled={busy || !text.trim()} onClick={submit}>
-        {busy ? '添削中…' : geminiAvailable(profile.settings.geminiKey) ? '🤖 AIで添削する' : '✅ 添削する（文法・スペル）'}
+        {busy ? '添削中…' : geminiAvailable(profile.settings.geminiKey) ? 'AIで添削する' : '添削する（文法・スペル）'}
       </button>
       <PrivacyNote />
       {err && <p className="notice red">{err}</p>}
       {lt && <LTResult {...lt} />}
       {ai && (
         <div className="list">
-          {ai.comment && <p className="notice green">👏 {ai.comment}</p>}
+          {ai.comment && <p className="notice green">{ai.comment}</p>}
           <div><span className="pill">直した文</span><p className="mid-en">{ai.corrected}</p><SpeakButton text={ai.corrected} className="btn sm blue" /></div>
           {ai.points.length === 0 ? <p>間違いはありませんでした！</p> : ai.points.map((p, i) => (
             <div key={i} className="card" style={{ padding: 12 }}>
-              <p><span className="word ng">{p.wrong}</span> → <b style={{ color: 'var(--green)' }}>{p.right}</b></p>
+              <p><span className="word ng">{p.wrong}</span> → <b style={{ color: '#138265' }}>{p.right}</b></p>
               <p className="small">{p.reason}</p>
             </div>
           ))}
@@ -81,7 +81,7 @@ export function Corrector({ initial = '', hint = '', placeholder = '英語で書
 }
 
 function LTResult({ text, issues }: { text: string; issues: GrammarIssue[] }) {
-  if (!issues.length) return <p className="notice green">✅ 文法・スペルの間違いは見つかりませんでした。声に出して読んでみましょう。<br /><span className="small">（キー不要の添削は文法とスペルのチェックです。より自然な言い方の提案は、設定で Gemini キーを入れると使えます）</span></p>;
+  if (!issues.length) return <p className="notice green">文法・スペルの間違いは見つかりませんでした。声に出して読んでみましょう。<br /><span className="small">（キー不要の添削は文法とスペルのチェックです。より自然な言い方の提案は、設定で Gemini キーを入れると使えます）</span></p>;
   const parts: { t: string; bad: boolean }[] = [];
   let pos = 0;
   for (const m of [...issues].sort((a, b) => a.offset - b.offset)) {
@@ -95,7 +95,7 @@ function LTResult({ text, issues }: { text: string; issues: GrammarIssue[] }) {
       <p className="mid-en">{parts.map((p, i) => <span key={i} className={p.bad ? 'word ng' : ''}>{p.t}</span>)}</p>
       {issues.map((m, i) => (
         <div key={i} className="card" style={{ padding: 12 }}>
-          <p><span className="pill">{m.kind}</span> <span className="word ng">{m.wrong}</span>{m.suggestions.length > 0 && <> → <b style={{ color: 'var(--green)' }}>{m.suggestions.join(' / ')}</b></>}</p>
+          <p><span className="pill">{m.kind}</span> <span className="word ng">{m.wrong}</span>{m.suggestions.length > 0 && <> → <b style={{ color: '#138265' }}>{m.suggestions.join(' / ')}</b></>}</p>
           <p className="sub small">{m.message}</p>
         </div>
       ))}

@@ -48,7 +48,7 @@ export default function Video({ embedded = false }: { embedded?: boolean }) {
 function VideoGuide() {
   return (
     <details className="card" open={false}>
-      <summary><b>📖 初心者向け：動画の選び方</b></summary>
+      <summary><b>初心者向け：動画の選び方</b></summary>
       <ul style={{ lineHeight: 1.8, paddingLeft: 20, margin: 0 }}>
         <li><b>短い動画</b>（3〜5分）から。長い動画は好きな1〜2分だけ切り取ってもOK（区間リピート）。</li>
         <li><b>学習者向けにゆっくり話すチャンネル</b>を選ぶ。YouTube で「English listening for beginners」「slow English conversation」「easy English」などで検索。</li>
@@ -150,7 +150,7 @@ function Detail({ v, onChange, onDelete, embedded = false }: { v: V; onChange: (
   return (
     <div className={'screen' + (embedded ? ' noTab' : '')}>
       {!embedded && <TopBar title={v.title} back="#/video" />}
-      {embedded && <h2>📺 {v.title}</h2>}
+      {embedded && <h2>{v.title}</h2>}
       <div style={{ position: 'relative', width: '100%', aspectRatio: '16 / 9', background: '#000', borderRadius: 12, overflow: 'hidden' }}>
         <div ref={holder} style={{ position: 'absolute', inset: 0 }} />
         {!ready && !err && <p style={{ color: '#fff', position: 'absolute', inset: 0, display: 'grid', placeItems: 'center' }}>読み込み中…</p>}
@@ -166,7 +166,7 @@ function Detail({ v, onChange, onDelete, embedded = false }: { v: V; onChange: (
         <div className="row">
           <button className="btn sm" disabled={!ready} onClick={() => setA(p().getCurrentTime())}>A {a != null ? fmt(a) : '--'}</button>
           <button className="btn sm" disabled={!ready} onClick={() => setB(p().getCurrentTime())}>B {b != null ? fmt(b) : '--'}</button>
-          <button className={'btn sm grow' + (loop ? ' on' : '')} onClick={() => setLoop(!loop)}>🔁 区間リピート {loop ? 'ON' : 'OFF'}</button>
+          <button className={'btn sm grow' + (loop ? ' on' : '')} onClick={() => setLoop(!loop)}>区間リピート {loop ? 'ON' : 'OFF'}</button>
         </div>
         <p className="sub small">現在 {fmt(cur)}。A と B を押して区間を決め、リピートをONにすると同じ所を何度も聞けます。</p>
       </div>
@@ -178,7 +178,7 @@ function Detail({ v, onChange, onDelete, embedded = false }: { v: V; onChange: (
         </div>
         <h3>{st.title}</h3>
         <p className="small">{st.how}</p>
-        <button className="btn green block" onClick={() => { onChange({ ...v, views: v.views + 1 }); addXP(15); }}>✅ 見終わった（{v.views + 1}回目）</button>
+        <button className="btn green block" onClick={() => { onChange({ ...v, views: v.views + 1 }); addXP(15); }}>見終わった（{v.views + 1}回目）</button>
       </div>
 
       {stepView >= 1 && (
@@ -194,13 +194,13 @@ function Detail({ v, onChange, onDelete, embedded = false }: { v: V; onChange: (
           {!hasTimes && sentences.length > 0 && <p className="sub small">時刻のない字幕なので、文の再生は読み上げ音声になります（時刻つきで貼ると動画の音声で再生できます）。</p>}
           <div className="list">
             {sentences.map((s: Sentence, i) => (
-              <div key={i} className="card" style={{ padding: 10, borderColor: sel === i ? 'var(--red)' : undefined }}>
+              <div key={i} className="card" style={{ padding: 10, borderColor: sel === i ? 'var(--coral)' : undefined }}>
                 {stepView >= 2 ? <TappableSentence text={s.text} className="" /> : <p>{s.text}</p>}
                 {stepView >= 3 && (
                   <div className="row">
                     {s.start != null ? <button className="btn sm blue" disabled={!ready} onClick={() => playSentence(i)}>▶ この文 {fmt(s.start)}</button>
                       : <SpeakButton text={s.text} label="▶ 読み上げ" className="btn sm blue" />}
-                    <button className={'btn sm' + (sel === i ? ' on' : '')} onClick={() => setSel(sel === i ? null : i)}>🎤 練習</button>
+                    <button className={'btn sm' + (sel === i ? ' on' : '')} onClick={() => setSel(sel === i ? null : i)}>練習</button>
                   </div>
                 )}
                 {stepView >= 3 && sel === i && (

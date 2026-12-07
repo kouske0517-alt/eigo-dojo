@@ -6,6 +6,7 @@ import { SpeakButton, TopBar, RateSwitch, Steps, TappableSentence, MatchView } f
 import { SpeakCheck } from '../components/SpeakCheck';
 import { RecordPanel } from '../components/RecordPanel';
 import { go, useRoute } from '../router';
+import { Mascot } from '../components/Mascot';
 
 export const SHADOW_STEPS = [
   { name: 'リスニング', how: '文字を見ずに、まずは3回聞くだけ。どんな場面か想像してみましょう。わからなくても大丈夫。', text: 'hide', rec: false },
@@ -50,8 +51,8 @@ function ListenHub() {
     <div className="screen">
       <TopBar title="耳トレ（シャドーイング）" back="#/learn" />
       <div className="grid2">
-        <button className="btn" onClick={() => go('#/listen?tab=sound')}>🔤 音の変化レッスン</button>
-        <button className="btn" onClick={() => go('#/listen?tab=dict')}>✍️ ディクテーション</button>
+        <button className="btn" onClick={() => go('#/listen?tab=sound')}>音の変化レッスン</button>
+        <button className="btn" onClick={() => go('#/listen?tab=dict')}>ディクテーション</button>
       </div>
       <p className="sub small">同じ素材を5〜10回くり返すのが上達の近道。数字は練習した回数です。</p>
       <div className="row">{[0, 1, 2].map((l) => <button key={l} className={'btn sm' + (lv === l ? ' on' : '')} onClick={() => setLv(l)}>{LEVEL_LABELS[l]}</button>)}</div>
@@ -93,8 +94,9 @@ function Shadow({ item, embedded = false }: { item: ListeningItem; embedded?: bo
     return (
       <div className={'screen' + (embedded ? ' noTab' : '')}>
         {!embedded && <TopBar title="耳トレ" back="#/listen" />}
-        <div className="card center">
-          <h2>🎉 この素材 {count}回目 クリア！</h2>
+        <div className="card hero center">
+          <Mascot mood="cheer" size={120} className="pop" />
+          <h2>この素材 {count}回目 クリア！</h2>
           <p className="sub">目安は5〜10回。同じ素材をくり返すと、音が「勝手に聞こえる」ようになります。</p>
           <button className="btn primary block" onClick={() => { setFinished(false); setStep(beginner ? 0 : 3); }}>同じ素材をもう一回</button>
           {!embedded && <button className="btn block" onClick={() => go('#/listen')}>ほかの素材を選ぶ</button>}
@@ -119,11 +121,11 @@ function Shadow({ item, embedded = false }: { item: ListeningItem; embedded?: bo
         {s.text === 'show' || reveal ? <TappableSentence text={item.en} /> : <p className="sub">（英文はかくしています）</p>}
         {(s.text !== 'hide' || reveal) && <p className="ja">{item.ja}</p>}
         {s.text !== 'show' && !reveal && <button className="btn sm" onClick={() => setReveal(true)}>英文と訳を見る</button>}
-        {(step >= 2 || reveal) && <p className="small">💡 音のヒント：<span className="hl">{item.focus}</span></p>}
+        {(step >= 2 || reveal) && <p className="small">音のヒント：<span className="hl">{item.focus}</span></p>}
       </div>
 
       {s.rec && <RecordPanel itemId={'listen:' + item.id} text={item.en} />}
-      {step >= 2 && <SpeakCheck target={item.en} pass={step === 6 ? 60 : 80} label={step === 6 ? '🎤 自分の言葉で言ってみる' : '🎤 言ってみる（一致率チェック）'}
+      {step >= 2 && <SpeakCheck target={item.en} pass={step === 6 ? 60 : 80} label={step === 6 ? '自分の言葉で言ってみる' : '言ってみる（一致率チェック）'}
         onResult={(r) => log({ mode: 'listen', match: r.rate, missed: r.missed })} />}
 
       {beginner && step === 2 && (
@@ -154,7 +156,7 @@ function SoundLessons() {
             <>
               <p>{l.explain}</p>
               {l.examples.map((e) => (
-                <div key={e.en} className="row wrap" style={{ borderTop: '1px solid var(--line)', paddingTop: 8 }}>
+                <div key={e.en} className="row wrap" style={{ borderTop: '2px dashed #C9C8DE', paddingTop: 8 }}>
                   <span className="grow"><b className="mid-en">{e.en}</b><br /><span className="hl">{e.note}</span></span>
                   <SpeakButton text={e.en} rate={0.6} label="▶ 0.6" className="btn sm" />
                   <SpeakButton text={e.en} rate={1.0} label="▶ 1.0" className="btn sm blue" />
@@ -194,7 +196,7 @@ function Dictation() {
           <b style={{ fontSize: 26 }}>{res.rate}%</b>
           <MatchView words={res.words} />
           <p className="ja">{item.ja}</p>
-          <p className="small">💡 <span className="hl">{item.focus}</span></p>
+          <p className="small"><span className="hl">{item.focus}</span></p>
           {res.missed.length > 0 && <p className="sub small">聞き取れなかった語：{res.missed.join(', ')}</p>}
           <button className="btn primary block" onClick={nextItem}>次の文へ</button>
         </div>

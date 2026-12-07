@@ -5,6 +5,7 @@ import { shuffle } from '../lib/queue';
 import { speak } from '../lib/speech';
 import { SpeakButton, TopBar, Steps } from '../components/ui';
 import { go } from '../router';
+import { Coach, Mascot } from '../components/Mascot';
 
 interface Q { kind: 'vocab' | 'listen'; prompt: string; answer: string; choices: string[]; band: number }
 
@@ -48,8 +49,8 @@ export default function Placement() {
     return (
       <div className="screen noTab">
         <TopBar title="レベル診断" back="#/" />
+        <Coach mood="cheer" size={96}>5分で、あなたにぴったりのスタート位置を決めるよ！</Coach>
         <div className="card">
-          <h2>5分でスタート位置を決めます</h2>
           <p>単語12問＋リスニング6問。わからない問題は「わからない」を押してOK。当てずっぽうより正確な結果になります。</p>
           <p className="sub small">音が出ます。音量を確認してください。あとから何度でもやり直せます。</p>
         </div>
@@ -61,9 +62,10 @@ export default function Placement() {
   if (level !== null) {
     return (
       <div className="screen noTab">
-        <div className="card center">
+        <div className="card hero center">
+          <Mascot mood="cheer" size={120} className="pop" />
           <h2>あなたのレベル</h2>
-          <p style={{ fontSize: 40, fontWeight: 800, color: 'var(--red)' }}>{LEVEL_LABELS[level]}</p>
+          <p style={{ fontSize: 40, fontWeight: 800, color: 'var(--ink)' }}>{LEVEL_LABELS[level]}</p>
           <p className="sub">正解 {results.filter((r) => r.ok).length} / {results.length}</p>
           <p>{['短く・ゆっくりの素材と、いちばんよく使う単語から始めます。', '基本語を少し飛ばして、日常・仕事でよく使う表現を中心に進めます。', '基本はできています。少し長めの文と、仕事の表現を多めに出します。'][level]}</p>
           <p className="sub small">学習中の正答率に合わせて、レベルは自動で調整されます。</p>
@@ -93,7 +95,7 @@ export default function Placement() {
         {q.kind === 'vocab' ? (
           <><p className="sub">この単語の意味は？</p><p className="big-en">{q.prompt}</p><SpeakButton text={q.prompt} label="▶ 発音" className="btn sm" /></>
         ) : (
-          <><p className="sub">🔊 聞こえた英文の意味は？（何度聞いてもOK）</p>
+          <><p className="sub">聞こえた英文の意味は？（何度聞いてもOK）</p>
             <button className="btn blue" onClick={() => speak(q.prompt, 0.9)}>▶ 聞く</button></>
         )}
       </div>

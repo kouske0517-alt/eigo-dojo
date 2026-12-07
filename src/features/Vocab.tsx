@@ -5,9 +5,10 @@ import { pickWords, questionType, type QType, type QueueItem } from '../lib/queu
 import type { Grade } from '../lib/srs';
 import { SpeakButton, TopBar } from '../components/ui';
 import { speak } from '../lib/speech';
+import { Mascot } from '../components/Mascot';
 
 const GRADES: { g: Grade; label: string; sub: string; cls: string }[] = [
-  { g: 0, label: 'もう一回', sub: '10分後', cls: 'btn' },
+  { g: 0, label: 'もう一回', sub: '10分後', cls: 'btn red' },
   { g: 1, label: '難しい', sub: '少し後', cls: 'btn' },
   { g: 2, label: 'OK', sub: '数日後', cls: 'btn green' },
   { g: 3, label: '簡単', sub: 'ずっと後', cls: 'btn blue' },
@@ -52,8 +53,9 @@ export default function Vocab({ embedded = false }: { embedded?: boolean }) {
     return (
       <div className={'screen' + (embedded ? ' noTab' : '')}>
         {!embedded && <TopBar title="単語" />}
-        <div className="card center">
-          <h2>🎉 {done.n ? `${done.n}語 おつかれさま！` : '今日の復習は終わっています'}</h2>
+        <div className="card hero center">
+          <Mascot mood={done.n ? 'cheer' : 'happy'} size={120} className="pop" />
+          <h2>{done.n ? `${done.n}語 おつかれさま！` : '今日の復習は終わっています'}</h2>
           {done.n > 0 && <p className="sub">OK以上：{done.ok} / {done.n}</p>}
           <p className="sub small">完璧じゃなくて大丈夫。間隔を空けて、また思い出すことで定着します。</p>
           <button className="btn primary block" onClick={more}>新しい語をあと5語</button>
@@ -87,8 +89,8 @@ export default function Vocab({ embedded = false }: { embedded?: boolean }) {
       </div>
       <div className="bar"><i style={{ width: `${(idx / q.length) * 100}%` }} /></div>
 
-      <div className="card center" style={{ minHeight: 200, justifyContent: 'center' }}>
-        {type === 'audio' && <><p className="sub">🔊 聞こえた語の意味は？</p><SpeakButton key={w.id} text={w.word} label="▶ もう一度聞く" /><AutoPlay text={w.word} id={w.id + idx} /></>}
+      <div className="card center" style={{ minHeight: 210, justifyContent: 'center', boxShadow: 'var(--lift)' }}>
+        {type === 'audio' && <><p className="sub">聞こえた語の意味は？</p><SpeakButton key={w.id} text={w.word} label="▶ もう一度聞く" /><AutoPlay text={w.word} id={w.id + idx} /></>}
         {type === 'en2ja' && <><p className="big-en">{w.word}</p><SpeakButton text={w.word} label="▶ 発音" className="btn sm" /></>}
         {type === 'ja2en' && <><p className="sub">この意味の英語は？</p><p className="big-en" style={{ fontSize: 22 }}>{w.meaning}</p></>}
         {type === 'cloze' && <><p className="sub">＿＿＿に入る語は？</p><p className="mid-en">{cloze}</p><p className="ja">{w.chunkJa}</p></>}

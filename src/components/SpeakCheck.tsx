@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { hasSTT, listenOnce } from '../lib/speech';
 import { matchWords, type MatchResult } from '../lib/match';
 import { MatchView } from './ui';
+import { IcMic } from './Icons';
 
 /** 声に出して言い、音声認識でお手本と比べる。非対応ブラウザでは自己判定。 */
-export function SpeakCheck({ target, onResult, label = '🎤 言ってみる', pass = 80 }:
+export function SpeakCheck({ target, onResult, label = '言ってみる', pass = 80 }:
   { target: string; onResult?: (r: MatchResult, heard: string) => void; label?: string; pass?: number }) {
   const [state, setState] = useState<'idle' | 'listening'>('idle');
   const [res, setRes] = useState<{ r: MatchResult; heard: string } | null>(null);
@@ -44,12 +45,12 @@ export function SpeakCheck({ target, onResult, label = '🎤 言ってみる', p
   return (
     <div className="card">
       <button className={'btn block ' + (state === 'listening' ? 'on' : 'primary')} onClick={state === 'listening' ? () => stopRef.current() : start}>
-        {state === 'listening' ? '● 聞き取り中…（タップで終了）' : label}
+        {state === 'listening' ? '● 聞き取り中…（タップで終了）' : <><span style={{ width: 22, height: 22, display: 'inline-flex' }}><IcMic /></span>{label}</>}
       </button>
       {err && <p className="notice red">{err}</p>}
       {res && (
         <>
-          <div className="row"><b style={{ fontSize: 28, color: res.r.rate >= pass ? 'var(--green)' : 'var(--red)' }}>{res.r.rate}%</b>
+          <div className="row"><b style={{ fontSize: 28, color: res.r.rate >= pass ? '#138265' : '#C0262D' }}>{res.r.rate}%</b>
             <span className="sub small grow">{res.r.rate >= pass ? 'いいですね！' : res.r.rate >= 60 ? '6割OK！次へ進んでも大丈夫' : '赤い語をもう一度聞いてみよう'}</span></div>
           <MatchView words={res.r.words} />
           <p className="sub small">聞き取られた文：{res.heard || '（なし）'}</p>

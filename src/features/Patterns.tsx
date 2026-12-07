@@ -7,6 +7,7 @@ import { SpeakButton, TopBar, Steps } from '../components/ui';
 import { SpeakCheck } from '../components/SpeakCheck';
 import { Corrector } from '../components/Corrector';
 import { go, useRoute } from '../router';
+import { Mascot } from '../components/Mascot';
 
 export function pickPattern(level: number, counts: Record<string, number>): Pattern {
   const n = (p: Pattern) => counts['pattern:' + p.id] ?? 0;
@@ -62,7 +63,7 @@ function Lesson({ p, embedded = false }: { p: Pattern; embedded?: boolean }) {
       <div className="card">
         <span className="pill">{p.group}</span>
         <h2>{p.name}</h2>
-        <p className="mid-en" style={{ color: 'var(--blue)' }}>{p.form}</p>
+        <p className="mid-en" style={{ color: 'var(--ink-2)' }}>{p.form}</p>
         {step === 0 && <p>{p.explain}</p>}
       </div>
       {step === 0 && (
@@ -82,7 +83,7 @@ function Lesson({ p, embedded = false }: { p: Pattern; embedded?: boolean }) {
       {step === n + 1 && (
         <>
           <div className="card">
-            <h3>✍️ 仕上げ：この型で自分のことを1文</h3>
+            <h3>仕上げ：この型で自分のことを1文</h3>
             <p className="sub small">例：{p.examples[0].en}　→ 単語を入れ替えて、自分のことにしてみよう。</p>
           </div>
           <Corrector hint={`${p.name}（${p.form}）`} placeholder={p.examples[0].en} />
@@ -90,8 +91,9 @@ function Lesson({ p, embedded = false }: { p: Pattern; embedded?: boolean }) {
         </>
       )}
       {step === n + 2 && (
-        <div className="card center">
-          <h2>🎉 「{p.name}」完了！</h2>
+        <div className="card hero center">
+          <Mascot mood="cheer" size={120} className="pop" />
+          <h2>「{p.name}」完了！</h2>
           <p className="sub small">型は何度もくり返すほど口から自然に出ます。数日後にまた練習しましょう。</p>
           {!embedded && <button className="btn primary block" onClick={() => go('#/pattern')}>ほかの型へ</button>}
           <button className="btn block" onClick={() => setStep(1)}>もう一度組み立てる</button>
@@ -138,11 +140,11 @@ function Build({ ex, onDone }: { ex: { en: string; ja: string }; onDone: (ok: bo
       </div>
       {result !== null && (
         <>
-          <div className={'notice ' + (result ? 'green' : 'red')}>{result ? '⭕ 正解！' : '✖ 惜しい！正しい順番はこちら'}</div>
+          <div className={'result pop ' + (result ? 'ok' : 'ng')} role="status"><Mascot mood={result ? 'happy' : 'oops'} size={56} /><span>{result ? '正解！いいね！' : 'おしい！正しい順番はこちら'}</span></div>
           <div className="card">
             <div className="row"><p className="mid-en grow">{ex.en}</p><SpeakButton text={ex.en} label="▶" className="btn sm blue" /></div>
           </div>
-          <SpeakCheck target={ex.en} label="🎤 声に出して言ってみる" />
+          <SpeakCheck target={ex.en} label="声に出して言ってみる" />
           <div className="grid2">
             <button className="btn" onClick={() => { setPicked([]); setResult(null); }}>もう一度</button>
             <button className="btn primary" onClick={() => onDone(result)}>次へ →</button>

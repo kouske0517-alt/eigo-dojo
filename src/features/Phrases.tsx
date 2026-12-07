@@ -7,6 +7,7 @@ import { speak } from '../lib/speech';
 import { SpeakButton, TopBar, TappableSentence } from '../components/ui';
 import { SpeakCheck } from '../components/SpeakCheck';
 import { go, useRoute } from '../router';
+import { Mascot } from '../components/Mascot';
 
 type Stage = 'choice' | 'hint' | 'free';
 const STAGE_LABEL: Record<Stage, string> = { choice: '① 選択肢', hint: '② ヒント', free: '③ 自力' };
@@ -41,7 +42,7 @@ function SceneSelect() {
           const learned = pool.filter((p) => cards['phrase:' + p.id]).length;
           return (
             <button key={s} className="list-item" onClick={() => go('#/phrase?scene=' + s)}>
-              <span className="grow"><b>{s === 'auto' ? '🎯 おまかせ（復習＋新しい文）' : SCENE_LABEL[s]}</b><br />
+              <span className="grow"><b>{s === 'auto' ? 'おまかせ（復習＋新しい文）' : SCENE_LABEL[s]}</b><br />
                 <span className="sub small">{learned} / {pool.length} 文</span></span>
               {due > 0 && <span className="pill">復習 {due}</span>}
             </button>
@@ -90,8 +91,9 @@ function Drill({ scene, embedded }: { scene: Scene | 'auto'; embedded: boolean }
     return (
       <div className={'screen' + (embedded ? ' noTab' : '')}>
         {!embedded && <TopBar title={title} back="#/phrase" />}
-        <div className="card center">
-          <h2>🎉 {score.n ? `${score.n}文 おつかれさま！` : 'このシーンの復習は終わっています'}</h2>
+        <div className="card hero center">
+          <Mascot mood={score.n ? 'cheer' : 'happy'} size={120} className="pop" />
+          <h2>{score.n ? `${score.n}文 おつかれさま！` : 'このシーンの復習は終わっています'}</h2>
           {score.n > 0 && <p className="sub">言えた：{score.ok} / {score.n}</p>}
           <p className="sub small">言えなかった文は、間隔を空けてまた出てきます。</p>
           <button className="btn primary block" onClick={() => { setQueue(pickPhrases(cards, 2, scene, new Date())); setIdx(0); }}>もう少しやる</button>
@@ -158,16 +160,17 @@ function Drill({ scene, embedded }: { scene: Scene | 'auto'; embedded: boolean }
 
       {result !== null && (
         <>
-          <div className={'notice ' + (result ? 'green' : 'red')}>
-            {result ? '⭕ 正解！' : picked ? `✖ 選んだ答え：${picked}` : '✖ 次はきっと言えます。またあとで出します。'}
+          <div className={'result pop ' + (result ? 'ok' : 'ng')} role="status">
+            <Mascot mood={result ? 'happy' : 'oops'} size={56} />
+            <span>{result ? '正解！いいね！' : picked ? <>おしい！<br /><span className="small">選んだ答え：{picked}</span></> : <>次はきっと言える！<br /><span className="small">あとでもう一度出すね</span></>}</span>
           </div>
           <div className="card">
             <TappableSentence text={p.en} />
             <p className="ja">{p.ja}</p>
             <div className="row"><SpeakButton text={p.en} label="▶ もう一度" /><span className="sub small">単語をタップで単語帳に追加</span></div>
           </div>
-          {stage === 'choice' && <SpeakCheck target={p.en} label="🎤 声に出して言ってみる" />}
-          {p.slot && (drill ? <SlotDrill p={p} /> : <button className="btn block" onClick={() => setDrill(true)}>🔁 単語を入れ替えて練習</button>)}
+          {stage === 'choice' && <SpeakCheck target={p.en} label="声に出して言ってみる" />}
+          {p.slot && (drill ? <SlotDrill p={p} /> : <button className="btn block" onClick={() => setDrill(true)}>単語を入れ替えて練習</button>)}
           <button className="btn primary big block" onClick={next}>次へ →</button>
         </>
       )}
@@ -184,7 +187,7 @@ function SlotDrill({ p }: { p: Phrase }) {
   const ja = p.ja.replace(p.slot!.ja, o.ja);
   return (
     <div className="card">
-      <h3>🔁 入れ替えドリル（{(i % opts.length) + 1}/{opts.length}）</h3>
+      <h3>入れ替えドリル（{(i % opts.length) + 1}/{opts.length}）</h3>
       <p style={{ fontSize: 19, fontWeight: 700 }}>{ja}</p>
       {show ? <><p className="mid-en">{en}</p><SpeakButton text={en} /></> : <button className="btn" onClick={() => setShow(true)}>答えを見る</button>}
       <SpeakCheck target={en} />
