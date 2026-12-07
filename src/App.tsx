@@ -20,7 +20,7 @@ const TABS = [
 ];
 
 export default function App() {
-  const { path } = useRoute();
+  const { path, params } = useRoute();
   const { loaded } = useStore();
   if (!loaded) return <div className="screen"><p className="sub">読み込み中…</p></div>;
 
@@ -33,7 +33,7 @@ export default function App() {
     case '/phrase': screen = <Phrases />; break;
     case '/listen': screen = <Listening />; break;
     case '/placement': screen = <Placement />; break;
-    case '/run': screen = <Run />; break;
+    case '/run': screen = <Run key={params.get('c')} />; break;
     case '/pattern': { const C = modeScreens.pattern; screen = <C />; break; }
     case '/video': { const C = modeScreens.video; screen = <C />; break; }
     case '/writing': { const C = modeScreens.writing; screen = <C />; break; }
