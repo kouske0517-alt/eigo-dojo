@@ -11,6 +11,7 @@ export interface Profile {
   bestStreak: number;
   lastStudyDate: string;
   totalMinutes: number;
+  lastAdapt?: string;
   settings: Settings;
 }
 
@@ -55,7 +56,7 @@ export function recordStudy(p: Profile, minutes: number, today: string): Profile
     streak,
     bestStreak: Math.max(p.bestStreak, streak),
     lastStudyDate: diff0(p.lastStudyDate, today) ? today : p.lastStudyDate || today,
-    totalMinutes: p.totalMinutes + Math.max(0, Math.round(minutes)),
+    totalMinutes: Math.round((p.totalMinutes + Math.max(0, minutes)) * 100) / 100,
   };
 }
 

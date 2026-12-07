@@ -38,3 +38,5 @@ export const SCENE_LABEL: Record<Scene, string> = {
   travel: '旅行',
   smalltalk: '雑談',
 };
+
+export const LEVEL_LABELS = ['入門', '初級', '初中級'];
