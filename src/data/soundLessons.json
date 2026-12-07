@@ -1,0 +1,12 @@
+[
+  {"id":"s01","type":"つながる音","title":"子音＋母音はくっつく","explain":"前の単語が子音で終わり、次の単語が母音で始まると、2語が1語のようにつながります。","examples":[{"en":"Check it out.","note":"チェキラウ"},{"en":"Come on in.","note":"カモニン"},{"en":"Pick it up.","note":"ピキラップ"}]},
+  {"id":"s02","type":"つながる音","title":"you とくっつく音","explain":"t / d / s で終わる語のあとに you が来ると「チュ・ジュ・シュ」のように変わります。","examples":[{"en":"Nice to meet you.","note":"ミーチュー"},{"en":"Did you see it?","note":"ディッジュー"},{"en":"Bless you.","note":"ブレシュー"}]},
+  {"id":"s03","type":"消える音","title":"同じ音・似た音が並ぶと1回に","explain":"前の語の最後と次の語の最初が同じ（似た）音なら、最初の方はほとんど発音しません。","examples":[{"en":"Good day.","note":"グッデイ"},{"en":"Take care.","note":"テイケア"},{"en":"Bus stop.","note":"バストップ"}]},
+  {"id":"s04","type":"消える音","title":"語尾の t / d / k は飲み込む","explain":"文の最後や子音の前の t・d・k は、口の形だけ作って音をほとんど出しません。","examples":[{"en":"I don't know.","note":"アイドンノウ"},{"en":"Just a moment.","note":"ジャスタモウメン（t）"},{"en":"Sit down.","note":"スィッダウン"}]},
+  {"id":"s05","type":"変わる音","title":"母音にはさまれた t はラ行っぽく","explain":"アメリカ英語では、母音にはさまれた t が軽い「ラ行」や「ダ行」のように聞こえます。","examples":[{"en":"Get up.","note":"ゲラップ"},{"en":"a lot of","note":"アラロブ"},{"en":"water","note":"ワーラー"}]},
+  {"id":"s06","type":"弱く読む語","title":"to / for / of は小さく","explain":"前置詞は内容が少ないので弱く短く。to は「タ」、for は「ファ」、of は「ア」くらいに聞こえます。","examples":[{"en":"I want to go.","note":"ワナゴウ"},{"en":"This is for you.","note":"ファユー"},{"en":"a cup of tea","note":"カッパティー"}]},
+  {"id":"s07","type":"弱く読む語","title":"and / or / but は「ン」","explain":"つなぎの言葉は特に弱く、and はほぼ「ン」だけになります。","examples":[{"en":"rock and roll","note":"ロックンロール"},{"en":"you and me","note":"ユーンミー"},{"en":"bread and butter","note":"ブレッドゥンバター"}]},
+  {"id":"s08","type":"弱く読む語","title":"代名詞 him / her / them の h・th が消える","explain":"会話では him の h、her の h、them の th が落ちて、前の語とつながります。","examples":[{"en":"Tell him.","note":"テリム"},{"en":"Ask her.","note":"アスカー"},{"en":"Call them.","note":"コーレム"}]},
+  {"id":"s09","type":"リズム","title":"強く読むのは「意味のある語」","explain":"英語は名詞・動詞・形容詞などを強く長く、ほかを弱く短く読みます。強い所だけ聞き取れれば意味はわかります。","examples":[{"en":"I NEED to GO to the STATION.","note":"大文字だけ強く"},{"en":"Can you SEND me the FILE?","note":"センド・ファイルを強く"},{"en":"It's a GOOD IDEA.","note":"グッ・アイディア"}]},
+  {"id":"s10","type":"リズム","title":"会話でよく縮む形","explain":"going to → gonna、want to → wanna、got to → gotta。聞き取れるようにしておきましょう（自分で使うのは慣れてからでOK）。","examples":[{"en":"I'm going to call him.","note":"アイムガナコーリム"},{"en":"Do you want to come?","note":"ドゥユワナカム"},{"en":"I've got to go.","note":"アイヴガラゴウ"}]}
+]
