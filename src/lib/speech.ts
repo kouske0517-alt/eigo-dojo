@@ -41,6 +41,15 @@ export function speak(text: string, rate = 0.8): Promise<void> {
   });
 }
 
+let silent = false;
+/** 音なしモード：自動の読み上げを止める（ボタンを押したときは鳴る） */
+export function setSilent(v: boolean) { silent = v; if (v) stopSpeaking(); }
+export const isSilent = () => silent;
+/** 画面の流れで自動的に読み上げるとき用。音なしモードでは鳴らさない。 */
+export function autoSpeak(text: string, rate = 0.8): Promise<void> {
+  return silent ? Promise.resolve() : speak(text, rate);
+}
+
 export function stopSpeaking() {
   try { if (hasTTS) speechSynthesis.cancel(); } catch { /* noop */ }
 }

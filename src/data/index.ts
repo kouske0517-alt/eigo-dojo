@@ -3,6 +3,8 @@ import phrasesJson from './phrases.json';
 import patternsJson from './patterns.json';
 import listeningJson from './listening.json';
 import soundJson from './soundLessons.json';
+import idiomsJson from './idioms.json';
+import grammarJson from './grammar.json';
 
 export type Level = 0 | 1 | 2;
 
@@ -25,11 +27,17 @@ export interface SoundLesson {
   examples: { en: string; note: string }[];
 }
 
+export interface Idiom { id: string; en: string; ja: string; example: string; exampleJa: string; level: Level }
+/** choices[0] が正解（表示時にシャッフル） */
+export interface GrammarQ { id: string; level: Level; topic: string; q: string; choices: string[]; ja: string; explain: string }
+
 export const WORDS = wordsJson as Word[];
 export const PHRASES = phrasesJson as Phrase[];
 export const PATTERNS = patternsJson as Pattern[];
 export const LISTENING = listeningJson as ListeningItem[];
 export const SOUND_LESSONS = soundJson as SoundLesson[];
+export const IDIOMS = idiomsJson as Idiom[];
+export const GRAMMAR = grammarJson as GrammarQ[];
 
 export const SCENE_LABEL: Record<Scene, string> = {
   greeting: 'あいさつ・自己紹介',

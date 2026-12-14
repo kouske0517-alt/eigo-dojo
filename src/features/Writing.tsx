@@ -3,7 +3,7 @@ import { PHRASES, PATTERNS } from '../data';
 import { useStore, useStudyTime } from '../store';
 import { Corrector, geminiAvailable, markQuotaUsed, PrivacyNote } from '../components/Corrector';
 import { geminiGenerate, parseJsonLoose, paraphrasePrompt, chatSystem, QuotaError, type Paraphrase } from '../lib/gemini';
-import { hasSTT, listenOnce, speak } from '../lib/speech';
+import { hasSTT, listenOnce, autoSpeak } from '../lib/speech';
 import { SpeakButton, TopBar } from '../components/ui';
 import { shuffle } from '../lib/queue';
 import { go, useRoute } from '../router';
@@ -124,7 +124,7 @@ function Chat() {
       const r = await geminiGenerate(profile.settings.geminiKey, prompt, { history: h, model: profile.settings.geminiModel });
       const nh = [...h, { role: 'user' as const, text: prompt }, { role: 'model' as const, text: r }];
       setHist(nh);
-      speak(r.split('\n').filter((l) => !l.startsWith('💡')).join(' '), profile.settings.rate);
+      autoSpeak(r.split('\n').filter((l) => !l.startsWith('💡')).join(' '), profile.settings.rate);
     } catch (e) {
       if (e instanceof QuotaError) { markQuotaUsed(); setToast(e.message); }
       setErr((e as Error).message);

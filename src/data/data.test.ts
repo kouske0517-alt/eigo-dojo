@@ -37,3 +37,25 @@ describe('教材データ', () => {
     for (const lv of [0, 1, 2]) expect(LISTENING.filter((l) => l.level === lv).length).toBeGreaterThanOrEqual(10);
   });
 });
+
+import { IDIOMS, GRAMMAR } from './index';
+describe('熟語・文法データ', () => {
+  it('件数と id', () => {
+    expect(IDIOMS.length).toBeGreaterThanOrEqual(100);
+    expect(GRAMMAR.length).toBeGreaterThanOrEqual(100);
+    expect(unique(IDIOMS.map((x) => x.id))).toBe(true);
+    expect(unique(GRAMMAR.map((x) => x.id))).toBe(true);
+    expect(unique(IDIOMS.map((x) => x.en))).toBe(true);
+  });
+  it('文法問題は空欄1つ・選択肢4つ・重複なし・各レベルに20問以上', () => {
+    for (const g of GRAMMAR) {
+      expect(g.q.split('___')).toHaveLength(2);
+      expect(new Set(g.choices).size).toBe(4);
+      expect(g.explain.length).toBeGreaterThan(5);
+    }
+    for (const lv of [0, 1, 2]) expect(GRAMMAR.filter((g) => g.level === lv).length).toBeGreaterThanOrEqual(20);
+  });
+  it('熟語は全て例文と訳がある', () => {
+    for (const i of IDIOMS) expect(i.example && i.exampleJa && i.ja).toBeTruthy();
+  });
+});

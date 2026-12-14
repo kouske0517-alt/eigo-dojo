@@ -4,7 +4,7 @@ import { useStore, useStudyTime } from '../store';
 import { pickWords, questionType, type QType, type QueueItem } from '../lib/queue';
 import type { Grade } from '../lib/srs';
 import { SpeakButton, TopBar } from '../components/ui';
-import { speak } from '../lib/speech';
+import { autoSpeak } from '../lib/speech';
 import { Mascot } from '../components/Mascot';
 
 const GRADES: { g: Grade; label: string; sub: string; cls: string }[] = [
@@ -69,6 +69,7 @@ export default function Vocab({ embedded = false }: { embedded?: boolean }) {
   let type = questionType(cards[key], profile.level, w.rank + (cards[key]?.reps ?? 0));
   const cloze = clozeOf(w);
   if (type === 'cloze' && !cloze) type = 'en2ja';
+  if (type === 'audio' && profile.settings.silent) type = 'en2ja'; // 音なしモード
 
   const answer = (g: Grade) => {
     grade(key, g);
@@ -110,7 +111,7 @@ export default function Vocab({ embedded = false }: { embedded?: boolean }) {
           </div>
         </>
       ) : (
-        <button className="btn primary big block" onClick={() => { setShown(true); speak(w.chunk, profile.settings.rate); }}>答えを見る</button>
+        <button className="btn primary big block" onClick={() => { setShown(true); autoSpeak(w.chunk, profile.settings.rate); }}>答えを見る</button>
       )}
     </div>
   );
@@ -119,7 +120,7 @@ export default function Vocab({ embedded = false }: { embedded?: boolean }) {
 export function AutoPlay({ text, id }: { text: string; id: string }) {
   const { profile } = useStore();
   useEffect(() => {
-    const t = setTimeout(() => speak(text, profile.settings.rate), 250);
+    const t = setTimeout(() => autoSpeak(text, profile.settings.rate), 250);
     return () => clearTimeout(t);
   }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
   return null;

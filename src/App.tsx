@@ -11,11 +11,13 @@ import Listening from './features/Listening';
 import Placement from './features/Placement';
 import Run from './features/Run';
 import { modeScreens } from './features/modeScreens';
-import { IcHome, IcLearn, IcStats, IcGear } from './components/Icons';
+import { IcHome, IcLearn, IcStats, IcGear, IcQuiz } from './components/Icons';
+import Quiz from './features/Quiz';
 
 const TABS = [
   { path: '/', icon: <IcHome />, label: 'ホーム' },
   { path: '/learn', icon: <IcLearn />, label: '学ぶ' },
+  { path: '/quiz', icon: <IcQuiz />, label: 'クイズ' },
   { path: '/stats', icon: <IcStats />, label: '記録' },
   { path: '/settings', icon: <IcGear />, label: '設定' },
 ];
@@ -28,6 +30,7 @@ export default function App() {
   let screen;
   switch (path) {
     case '/learn': screen = <Learn />; break;
+    case '/quiz': screen = <Quiz key={params.get('k') ?? 'hub'} />; break;
     case '/stats': screen = <Stats />; break;
     case '/settings': screen = <Settings />; break;
     case '/vocab': screen = <Vocab />; break;

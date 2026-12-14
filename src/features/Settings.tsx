@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { useStore } from '../store';
 import { LEVEL_NAMES, dateKey } from '../lib/progress';
-import { RateSwitch } from '../components/ui';
+import { RateSwitch, SilentSwitch } from '../components/ui';
 import { hasSTT, hasTTS } from '../lib/speech';
 import { hasRecorder } from '../lib/recorder';
 import { go } from '../router';
@@ -27,6 +27,10 @@ export default function Settings() {
       <div className="card">
         <h3>音声の速さ</h3>
         <RateSwitch />
+      </div>
+      <div className="card">
+        <div className="row"><h3 className="grow" style={{ margin: 0 }}>音なしモード</h3><SilentSwitch /></div>
+        <p className="sub small" style={{ margin: 0 }}>電車の中など、音を出せないとき用。自動の読み上げを止め、今日のメニューの耳トレ・動画を4択クイズに置きかえます。発音チェックは「心の中で言えた」で自己判定。▶ボタンを押したときだけは音が出ます（イヤホンなら聞けます）。</p>
       </div>
       <div className="card">
         <h3>レベル：{LEVEL_NAMES[profile.level]}</h3>

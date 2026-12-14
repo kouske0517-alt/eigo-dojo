@@ -24,10 +24,14 @@ npm run build    # 型チェック＋本番ビルド（dist/）
 - `src/data/*.json` 教材（すべてオリジナル）。型は `src/data/index.ts`。追加するときは id を重複させない（`data.test.ts` が検査）。
   - words.json：`{id, word, pos, meaning, chunk, chunkJa, rank, level}`
   - phrases.json：`{id, scene, level, ja, en, slot?}` — slot は入れ替えドリル用（`en`/`ja` が文中に含まれること）
+  - idioms.json（熟語）：`{id, en, ja, example, exampleJa, level}` — 穴埋めは例文に `en` がそのまま含まれるときだけ出る
+  - grammar.json（文法4択）：`{id, level, topic, q, choices, ja, explain}` — `q` に `___` を1つ、`choices[0]` が正解（表示時にシャッフル）
   - patterns.json / listening.json / soundLessons.json
 - `src/lib/` 画面に依存しない純粋なロジック（テストあり）。storage / srs / progress / menu / queue / match / speech / recorder / run / languagetool / gemini / video
 - `src/store.tsx` アプリ全体の状態（プロフィール・カード・学習ログ・追加単語・練習回数）と保存
 - `src/features/` 画面。モード画面は `embedded` を受け取り、今日のメニュー（`Run.tsx`）の中にも埋め込める
+- クイズ（`#/quiz?k=word|idiom|phrase|grammar|mix`）：問題は `lib/quiz.ts` の `buildQuiz` が作る（乱数を渡せるのでテストで固定できる）。SRSキーは `word:` `idiom:` `phrase:` `grammar:`。正解=grade 2、不正解=grade 0。自己ベストは `playCounts['best:quiz:<k>']`。
+- 音なしモード（`settings.silent`）：自動の読み上げは必ず `autoSpeak()` を使う（`speak()` は▶ボタンなど明示操作のときだけ）。今日のメニューの耳トレ・動画は `quiz` ブロックに置きかわり、発音チェックは自己判定になる。
 - ルーティングはハッシュ（`#/vocab` など）。GitHub Pages のサブパスで動くよう `base: './'`
 
 ## 保存

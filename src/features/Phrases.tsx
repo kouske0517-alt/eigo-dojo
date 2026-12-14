@@ -3,7 +3,7 @@ import { PHRASES, SCENE_LABEL, type Phrase, type Scene } from '../data';
 import { useStore, useStudyTime } from '../store';
 import { isDue } from '../lib/srs';
 import { shuffle } from '../lib/queue';
-import { speak } from '../lib/speech';
+import { autoSpeak } from '../lib/speech';
 import { SpeakButton, TopBar, TappableSentence } from '../components/ui';
 import { SpeakCheck } from '../components/SpeakCheck';
 import { go, useRoute } from '../router';
@@ -108,7 +108,7 @@ function Drill({ scene, embedded }: { scene: Scene | 'auto'; embedded: boolean }
     grade('phrase:' + p.id, ok ? 2 : 0);
     log({ mode: 'phrase', correct: ok ? 1 : 0, total: 1, match, missed, learned: ok ? ['phrase:' + p.id] : [] });
     setScore((s) => ({ n: s.n + 1, ok: s.ok + (ok ? 1 : 0) }));
-    speak(p.en, profile.settings.rate);
+    autoSpeak(p.en, profile.settings.rate);
   };
   const next = () => {
     if (result === false && !retried.has(p.id)) { retried.add(p.id); setQueue([...queue, p]); }

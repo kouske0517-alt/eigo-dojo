@@ -25,3 +25,12 @@ describe('buildMenu', () => {
     expect(buildMenu(5, false)).toEqual([expect.objectContaining({ mode: 'vocab', minutes: 5 })]);
   });
 });
+
+describe('音なしモード', () => {
+  it.each([30, 60, 90] as const)('%i分：耳・動画ブロックがなく、合計時間は同じ', (c) => {
+    const m = buildMenu(c, true, true);
+    expect(m.some((x) => ['listen', 'video', 'shadow'].includes(x.mode))).toBe(false);
+    expect(m.map((x) => x.mode)).toContain('quiz');
+    expect(m.reduce((s, x) => s + x.minutes, 0)).toBe(buildMenu(c, true).reduce((s, x) => s + x.minutes, 0));
+  });
+});

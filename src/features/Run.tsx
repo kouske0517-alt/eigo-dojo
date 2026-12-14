@@ -23,9 +23,9 @@ function ModeView({ mode }: { mode: Mode }) {
 export default function Run() {
   const { params } = useRoute();
   const course = Number(params.get('c') ?? 30) as Course;
-  const { addXP } = useStore();
+  const { addXP, profile } = useStore();
   const [run, setRun] = useState<RunState>(() => startRun(course));
-  const menu = useMemo(() => buildMenu(run.course, hasVideos()), [run.course]);
+  const menu = useMemo(() => buildMenu(run.course, hasVideos(), !!profile.settings.silent), [run.course, profile.settings.silent]);
   const block = menu[run.idx];
   const runRef = useRef(run);
   runRef.current = run;

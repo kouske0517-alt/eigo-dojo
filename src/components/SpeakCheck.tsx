@@ -3,6 +3,7 @@ import { hasSTT, listenOnce } from '../lib/speech';
 import { matchWords, type MatchResult } from '../lib/match';
 import { MatchView } from './ui';
 import { IcMic } from './Icons';
+import { useStore } from '../store';
 
 /** 声に出して言い、音声認識でお手本と比べる。非対応ブラウザでは自己判定。 */
 export function SpeakCheck({ target, onResult, label = '言ってみる', pass = 80 }:
@@ -14,13 +15,16 @@ export function SpeakCheck({ target, onResult, label = '言ってみる', pass =
   useEffect(() => { setRes(null); setErr(''); }, [target]);
   useEffect(() => () => stopRef.current(), []);
 
-  if (!hasSTT) {
+  const silent = !!useStore().profile.settings.silent;
+  if (!hasSTT || silent) {
     return (
       <div className="card">
-        <p className="sub small">この端末は音声認識に対応していません（Android・PC の Chrome 推奨）。声に出して言ってから、自分で判定してください。</p>
+        <p className="sub small">{silent
+          ? '音なしモード：心の中で（または口パクで）言ってから、お手本と見比べて自分で判定してください。'
+          : 'この端末は音声認識に対応していません（Android・PC の Chrome 推奨）。声に出して言ってから、自分で判定してください。'}</p>
         <div className="grid2">
           <button className="btn" onClick={() => onResult?.(matchWords(target, ''), '')}>言えなかった</button>
-          <button className="btn green" onClick={() => onResult?.(matchWords(target, target), target)}>言えた</button>
+          <button className="btn green" onClick={() => onResult?.(matchWords(target, target), target)}>{silent ? '心の中で言えた' : '言えた'}</button>
         </div>
       </div>
     );

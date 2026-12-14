@@ -4,6 +4,7 @@ import { dbGet, dbSet, lsGet, lsSet } from './lib/storage';
 import { review, type Card, type Grade } from './lib/srs';
 import { dateKey, defaultProfile, LEVEL_NAMES, recordStudy, type Profile } from './lib/progress';
 import { adaptLevel } from './lib/queue';
+import { setSilent } from './lib/speech';
 import type { Mode } from './lib/menu';
 
 export interface StudyLog {
@@ -33,6 +34,7 @@ interface Store {
   addXP: (n: number) => void;
   addWord: (word: string, context?: string, meaning?: string) => string;
   incPlay: (id: string) => number;
+  setBest: (id: string, score: number) => boolean;
   exportData: () => string;
   importData: (json: string) => Promise<void>;
 }
@@ -68,6 +70,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => { lsSet('profile', profile); }, [profile]);
+  useEffect(() => { setSilent(!!profile.settings.silent); }, [profile.settings.silent]);
   useEffect(() => { if (loaded) dbSet('cards', cards); }, [cards, loaded]);
   useEffect(() => { if (loaded) dbSet('logs', logs); }, [logs, loaded]);
   useEffect(() => { if (loaded) dbSet('userWords', userWords); }, [userWords, loaded]);
@@ -117,7 +120,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     const today = dateKey();
     if (profile.lastAdapt === today || !profile.placed) return;
     const since = dateKey(new Date(Date.now() - 7 * 86400000));
-    const recent = logs.filter((l) => l.date >= since && (l.mode === 'vocab' || l.mode === 'phrase'));
+    const recent = logs.filter((l) => l.date >= since && (l.mode === 'vocab' || l.mode === 'phrase' || l.mode === 'quiz'));
     const c = recent.reduce((s, l) => s + l.correct, 0);
     const t = recent.reduce((s, l) => s + l.total, 0);
     if (t < 30) return;
@@ -151,6 +154,16 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     return n;
   }, []);
 
+  /** 自己ベストを更新したら true（playCounts に best:… として保存） */
+  const playRef = useRef(playCounts);
+  playRef.current = playCounts;
+  const setBest = useCallback((id: string, score: number) => {
+    const k = 'best:' + id;
+    if (score <= (playRef.current[k] ?? -1)) return false;
+    setPlayCounts((prev) => ({ ...prev, [k]: Math.max(prev[k] ?? 0, score) }));
+    return true;
+  }, []);
+
   const exportData = useCallback(() => JSON.stringify({
     app: 'eigo-dojo', version: 1, exportedAt: new Date().toISOString(),
     profile: { ...profile, settings: { ...profile.settings, geminiKey: '' } },
@@ -172,8 +185,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<Store>(() => ({
     loaded, profile, cards, logs, userWords, playCounts, toast, setToast,
-    updateProfile, grade, log, addXP, addWord, incPlay, exportData, importData,
-  }), [loaded, profile, cards, logs, userWords, playCounts, toast, updateProfile, grade, log, addXP, addWord, incPlay, exportData, importData]);
+    updateProfile, grade, log, addXP, addWord, incPlay, setBest, exportData, importData,
+  }), [loaded, profile, cards, logs, userWords, playCounts, toast, updateProfile, grade, log, addXP, addWord, incPlay, setBest, exportData, importData]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

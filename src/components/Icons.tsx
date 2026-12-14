@@ -23,3 +23,8 @@ export const IcVideo = () => <S><rect x="3" y="5" width="18" height="13" rx="3" 
 export const IcPen = () => <S><path d="M4 20l1-4.5L15.5 5a2.1 2.1 0 0 1 3 3L8 18.5z" /><path d="M13.5 7l3 3" /></S>;
 export const IcMic = () => <S><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" /></S>;
 export const IcSpeaker = () => <S><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" /><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" /></S>;
+export const IcQuiz = () => <S><rect x="3.5" y="3.5" width="17" height="17" rx="4" /><path d="M9.5 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.4v.5" /><path d="M12 16.8h.01" strokeWidth="3" /></S>;
+export const IcLink = () => <S><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" /><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" /></S>;
+export const IcBook = () => <S><path d="M5 4.5h11.5A2.5 2.5 0 0 1 19 7v13H7.5A2.5 2.5 0 0 1 5 17.5z" /><path d="M5 17.5A2.5 2.5 0 0 1 7.5 15H19" /><path d="M9 8.5h6" /></S>;
+export const IcShuffle = () => <S><path d="M4 7h3.5c4.5 0 4.5 10 9 10H20" /><path d="M4 17h3.5c1.6 0 2.6-1.2 3.4-2.7M13.2 9.7C14 8.2 15 7 16.5 7H20" /><path d="M17.5 4.5 20 7l-2.5 2.5M17.5 14.5 20 17l-2.5 2.5" /></S>;
+export const StarShape = ({ on }: { on: boolean }) => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z" fill={on ? '#FFD23F' : '#E3E6F2'} stroke="#23215E" strokeWidth="2" strokeLinejoin="round" /></svg>;

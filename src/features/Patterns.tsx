@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { PATTERNS, LEVEL_LABELS, type Pattern } from '../data';
 import { useStore, useStudyTime } from '../store';
 import { shuffle } from '../lib/queue';
-import { speak } from '../lib/speech';
+import { autoSpeak } from '../lib/speech';
 import { SpeakButton, TopBar, Steps } from '../components/ui';
 import { SpeakCheck } from '../components/SpeakCheck';
 import { Corrector } from '../components/Corrector';
@@ -120,7 +120,7 @@ function Build({ ex, onDone }: { ex: { en: string; ja: string }; onDone: (ok: bo
     if (!complete || result !== null) return;
     const ok = built.join(' ') === answer.join(' ');
     setResult(ok);
-    if (ok) speak(ex.en, profile.settings.rate);
+    if (ok) autoSpeak(ex.en, profile.settings.rate);
   }, [complete]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (

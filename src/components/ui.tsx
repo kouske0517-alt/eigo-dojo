@@ -43,6 +43,21 @@ export function RateSwitch() {
   );
 }
 
+/** 音なしモードの切り替え（電車の中など） */
+export function SilentSwitch() {
+  const { profile, updateProfile, setToast } = useStore();
+  const on = !!profile.settings.silent;
+  return (
+    <button className={'switch' + (on ? ' on' : '')} role="switch" aria-checked={on}
+      onClick={() => {
+        updateProfile((p) => ({ ...p, settings: { ...p.settings, silent: !on } }));
+        setToast(on ? '音ありモードにしました' : '音なしモードにしました（自動の読み上げを止めます）');
+      }}>
+      <span className="knob" aria-hidden="true" />音なし
+    </button>
+  );
+}
+
 export function Steps({ total, cur }: { total: number; cur: number }) {
   return <div className="steps">{Array.from({ length: total }, (_, i) => <i key={i} className={i < cur ? 'done' : i === cur ? 'cur' : ''} />)}</div>;
 }
